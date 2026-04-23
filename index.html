@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SaveCHEF | Food Safety Management</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <h1>SaveCHEF</h1>
+        <p class="subtitle">Food safety checklist, monitoring, audit reporting, and inventory management</p>
+      </div>
+      <div class="topbar-actions">
+        <div class="user-panel">
+          <label for="userSelect" class="visually-hidden">Select a user profile</label>
+          <select id="userSelect" aria-label="Select user profile"></select>
+          <button id="addUserButton" class="secondary-button">Add User</button>
+          <button id="themeToggleButton" class="secondary-button">Switch Theme</button>
+        </div>
+        <div class="brand"><span>Author: ANIL WAIBA</span></div>
+      </div>
+    </header>
+
+    <nav class="main-nav" aria-label="Primary navigation">
+      <button data-section="dashboard" class="nav-button active">Dashboard</button>
+      <button data-section="checklists" class="nav-button">Checklists</button>
+      <button data-section="monitoring" class="nav-button">Monitoring</button>
+      <button data-section="audits" class="nav-button">Audits</button>
+      <button data-section="inventory" class="nav-button">Inventory</button>
+      <button data-section="reports" class="nav-button">Reports</button>
+      <button data-section="settings" class="nav-button">Settings</button>
+    </nav>
+
+    <main class="content">
+      <section id="dashboard" class="section active-section" aria-labelledby="dashboard-title">
+        <div class="panel grid-3">
+          <div class="card">
+            <h2 id="dashboard-title">Dashboard</h2>
+            <p>Track compliance, open tasks, inventory status, audit readiness, and profile activity in one place.</p>
+          </div>
+          <div class="card status-card">
+            <h3>Open Tasks</h3>
+            <p id="openTasksCount">0</p>
+          </div>
+          <div class="card status-card">
+            <h3>Low Inventory Alerts</h3>
+            <p id="lowInventoryCount">0</p>
+          </div>
+          <div class="card status-card">
+            <h3>Pending Reports</h3>
+            <p id="pendingReportsCount">0</p>
+          </div>
+          <div class="card">
+            <h3>Compliance Snapshot</h3>
+            <ul>
+              <li>Canada FDA / Safe Food for Canadians Act</li>
+              <li>Alberta Health Services inspection readiness</li>
+              <li>Global HACCP and GMP guidance</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Service readiness</h3>
+            <p>Customizable services, vendor checks, and corrective action tracking help your team stay inspection-ready.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="checklists" class="section" aria-labelledby="checklist-title">
+        <div class="section-header">
+          <div>
+            <h2 id="checklist-title">Food Safety Checklists</h2>
+            <p>Use prebuilt categories or add custom checklist items for your facility.</p>
+          </div>
+          <button id="addChecklistItemButton" class="primary-button">Add Custom Item</button>
+        </div>
+        <div id="checklistContainer" class="checklist-container"></div>
+      </section>
+
+      <section id="monitoring" class="section" aria-labelledby="monitoring-title">
+        <div class="section-header">
+          <div>
+            <h2 id="monitoring-title">Monitoring & Temperature Control</h2>
+            <p>Record temperature, humidity, and quality checks. Automated notifications help you act quickly.</p>
+          </div>
+          <button id="addMonitorButton" class="primary-button">Add Monitoring Entry</button>
+        </div>
+        <table class="data-table" aria-label="Monitoring entries">
+          <thead>
+            <tr><th>Category</th><th>Item</th><th>Value</th><th>Status</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="monitorTableBody"></tbody>
+        </table>
+      </section>
+
+      <section id="audits" class="section" aria-labelledby="audits-title">
+        <div class="section-header">
+          <div>
+            <h2 id="audits-title">Audit Management</h2>
+            <p>Prepare audit reports, track corrective actions, recalls, and service compliance steps.</p>
+          </div>
+          <button id="generateReportButton" class="primary-button">Generate Report</button>
+        </div>
+        <div class="panel grid-2">
+          <div class="card">
+            <h3>Recent corrective actions</h3>
+            <ul id="correctiveActionList"></ul>
+          </div>
+          <div class="card compliance-card">
+            <h3>Inspection readiness</h3>
+            <p>The app is tailored to help facilities match Alberta Health Services and Canada FDA safety expectations.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="inventory" class="section" aria-labelledby="inventory-title">
+        <div class="section-header">
+          <div>
+            <h2 id="inventory-title">Inventory & Recall Management</h2>
+            <p>Create stock records, set thresholds, and manage recalls with actions and notes.</p>
+          </div>
+          <button id="addInventoryButton" class="primary-button">Add Inventory Item</button>
+        </div>
+        <table class="data-table" aria-label="Inventory list">
+          <thead>
+            <tr><th>Item</th><th>Category</th><th>Count</th><th>Status</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="inventoryTableBody"></tbody>
+        </table>
+      </section>
+
+      <section id="reports" class="section" aria-labelledby="reports-title">
+        <div class="section-header">
+          <div>
+            <h2 id="reports-title">Reports</h2>
+            <p>Review generated audit reports, export summaries, and complete compliance notes.</p>
+          </div>
+          <div class="report-actions">
+            <button id="exportPdfButton" class="primary-button">Export PDF</button>
+            <button id="exportCsvButton" class="secondary-button">Export CSV</button>
+            <button id="copyReportButton" class="secondary-button">Copy Report</button>
+          </div>
+        </div>
+        <div class="report-panel">
+          <textarea id="reportOutput" readonly></textarea>
+        </div>
+        <div id="reportPrintArea" class="print-view hidden" aria-hidden="true"></div>
+      </section>
+
+      <section id="settings" class="section" aria-labelledby="settings-title">
+        <div class="section-header">
+          <div>
+            <h2 id="settings-title">Settings & Customization</h2>
+            <p>Configure reminder alerts, profile controls, checklist categories, and inventory thresholds.</p>
+          </div>
+        </div>
+        <div class="settings-grid">
+          <div class="card">
+            <label for="reminderThreshold">Reminder threshold (days)</label>
+            <input id="reminderThreshold" type="number" min="1" value="2" />
+          </div>
+          <div class="card">
+            <label for="inventoryLowThreshold">Inventory low threshold</label>
+            <input id="inventoryLowThreshold" type="number" min="1" value="5" />
+          </div>
+          <div class="card">
+            <h3>Global Food Safety Rules</h3>
+            <ul>
+              <li>Implement HACCP risk control</li>
+              <li>Maintain GMP cleaning standards</li>
+              <li>Document all corrective actions and recalls</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="notification-panel" id="notificationPanel" aria-live="polite"></aside>
+
+    <footer class="footer">
+      <span>SaveCHEF � 2026</span>
+      <span>Designed for safe operations and audit readiness.</span>
+    </footer>
+  </div>
+
+  <div class="modal hidden" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <h3 id="modalTitle"></h3>
+      <form id="modalForm">
+        <div class="form-group"><label id="modalLabelTitle" for="modalTitleInput">Title</label><input id="modalTitleInput" required /></div>
+        <div class="form-group"><label id="modalLabelCategory" for="modalCategoryInput">Category</label><input id="modalCategoryInput" required /></div>
+        <div class="form-group"><label id="modalLabelValue" for="modalValueInput">Value / Notes</label><input id="modalValueInput" /></div>
+        <div class="form-actions">
+          <button type="submit" class="primary-button">Save</button>
+          <button type="button" id="modalCancelButton" class="secondary-button">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
